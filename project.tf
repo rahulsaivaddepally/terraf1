@@ -21,6 +21,13 @@ terraform {
       version = "~> 2.0"
     }
   }
+  backend "s3" {
+    bucket       = "rahul-bucket-terraform-12345"
+    key          = "rahul-project/terraform.tfstate"
+    region       = "ca-west-1"
+    encrypt      = true
+    use_lockfile = true
+  }
 }
 
 provider "aws" {
