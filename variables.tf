@@ -1,62 +1,47 @@
-# AWS REGION
-
 variable "aws_region" {
-  description = "AWS Region"
+  description = "AWS Region where resources will be created"
   type        = string
 }
-
-# VPC CIDR
-
-variable "vpc_cidr" {
-  description = "CIDR block for VPC"
-  type        = string
-}
-
-# PUBLIC SUBNET CIDR
-
-variable "public_subnet_cidr" {
-  description = "CIDR block for public subnet"
-  type        = string
-}
-
-# PRIVATE SUBNET CIDR
-
-variable "private_subnet_cidr" {
-  description = "CIDR block for private subnet"
-  type        = string
-}
-
-# AVAILABILITY ZONE
-
-variable "availability_zone" {
-  description = "Availability Zone"
-  type        = string
-}
-
-# EC2 INSTANCE TYPE
-
-variable "instance_type" {
-  description = "EC2 instance type"
-  type        = string
-}
-
-# SSH SOURCE IP
-
-variable "admin_ip_cidr" {
-  description = "Public IP allowed to SSH into public EC2"
-  type        = string
-}
-
-# KEY PAIR NAME
-
-variable "key_pair_name" {
-  description = "EC2 key pair name"
-  type        = string
-}
-
-# RESOURCE NAME PREFIX
 
 variable "project_name" {
-  description = "Project name used for resource tags"
+  description = "Prefix used for AWS resource names"
+  type        = string
+}
+
+variable "vpc_cidr" {
+  description = "CIDR block for the VPC"
+  type        = string
+}
+
+variable "subnet_cidrs" {
+  description = "CIDR blocks for public and private subnets"
+  type        = map(string)
+}
+
+variable "availability_zone" {
+  description = "Availability Zone for both subnets"
+  type        = string
+}
+
+variable "instance_types" {
+  description = "Instance types for public and private EC2"
+  type        = map(string)
+}
+
+variable "admin_ip_cidr" {
+  description = "Public IPv4 address allowed to SSH into public EC2"
+  type        = string
+
+  validation {
+    condition = (
+      can(cidrhost(var.admin_ip_cidr, 0)) &&
+      endswith(var.admin_ip_cidr, "/32")
+    )
+    error_message = "Enter a valid IPv4 address with /32, such as 203.0.113.10/32."
+  }
+}
+
+variable "key_pair_name" {
+  description = "Name of the EC2 SSH key pair"
   type        = string
 }
